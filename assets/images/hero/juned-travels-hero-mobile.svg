@@ -19,11 +19,4 @@
   <rect width="800" height="1000" fill="url(#spot)"/>
   <line x1="0" y1="840" x2="800" y2="840" stroke="#F56B16" stroke-width="2" stroke-opacity="0.4"/>
   
-  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
-    <rect x="56" y="140" width="688" height="620" rx="18" fill="#071C35" fill-opacity="0.52" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
-    <text x="96" y="310" fill="#F56B16" font-size="42" font-weight="700" letter-spacing="3">YOUR JOURNEY STARTS HERE</text>
-    <text x="96" y="480" fill="#FFFFFF" font-size="82" font-weight="800">JUNED TRAVELS</text>
-    <text x="96" y="600" fill="#C5CBD3" font-size="45" font-weight="500">Nalasopara • Vasai-Virar • Mumbai Airport</text>
-    <text x="96" y="700" fill="#94A3B8" font-size="32">Real photorealistic photography pending Nano Banana quota reset</text>
-  </g>
 </svg>

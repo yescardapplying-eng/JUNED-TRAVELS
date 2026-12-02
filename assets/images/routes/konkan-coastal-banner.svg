@@ -21,9 +21,9 @@
   
   <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
     <rect x="112" y="126" width="1376" height="558" rx="18" fill="#071C35" fill-opacity="0.52" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
-    <text x="192" y="279" fill="#F56B16" font-size="38" font-weight="700" letter-spacing="3">ROUTE GUIDE</text>
-    <text x="192" y="432" fill="#FFFFFF" font-size="74" font-weight="800">Konkan &amp; Goa Coastal Routes</text>
-    <text x="192" y="540" fill="#C5CBD3" font-size="41" font-weight="500">Alibaug • Ratnagiri • Ganpatipule • Goa</text>
-    <text x="192" y="630" fill="#94A3B8" font-size="29">Real photorealistic photography pending Nano Banana quota reset</text>
+    <text x="192" y="279" fill="#F56B16" font-size="38" font-weight="700" letter-spacing="2.5">ROUTE GUIDE</text>
+    <text x="192" y="432" fill="#FFFFFF" font-size="70" font-weight="800">Konkan &amp; Goa Coastal Routes</text>
+    <text x="192" y="540" fill="#C5CBD3" font-size="42" font-weight="500">Alibaug • Ratnagiri • Ganpatipule • Goa</text>
+    <text x="192" y="630" fill="#94A3B8" font-size="30">Real photography pending Nano Banana quota reset</text>
   </g>
 </svg>
