@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://junedtravels.in/sitemap.xml
+Host: https://junedtravels.in

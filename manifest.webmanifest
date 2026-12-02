@@ -1,0 +1,21 @@
+{
+  "name": "JUNED TRAVELS — YOUR JOURNEY STARTS HERE",
+  "short_name": "JUNED TRAVELS",
+  "description": "Chauffeur-driven cab rental, Mumbai Airport transfers, and Maharashtra & Pan-India outstation travel from Nalasopara East, Vasai-Virar.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#071C35",
+  "theme_color": "#071C35",
+  "icons": [
+    {
+      "src": "/assets/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
