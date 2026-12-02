@@ -740,6 +740,7 @@ button {
   background: var(--navy-deep);
   color: #FFFFFF;
   padding-block: 44px 52px;
+  overflow-x: clip;
 }
 
 .page-banner-grid {
@@ -807,6 +808,7 @@ button {
    ========================================================================== */
 .section {
   padding-block: 56px;
+  overflow-x: clip;
 }
 
 @media (min-width: 768px) {
@@ -1411,7 +1413,197 @@ button {
 }
 
 /* ==========================================================================
-   PROGRESSIVE SCROLL-DELAY ANIMATIONS & KEYFRAMES
+   MAGNETIC CURSOR & INTERACTIVE POLISH (Desktop Pointer Only)
+   ========================================================================== */
+.jt-magnet {
+  position: relative;
+  display: inline-flex;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn,
+  .nav-link,
+  .floating-wa,
+  .jt-magnet-target {
+    transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 200ms ease,
+      box-shadow 220ms ease,
+      border-color 200ms ease,
+      color 200ms ease;
+    will-change: transform;
+  }
+  .btn.is-magnet-moving,
+  .nav-link.is-magnet-moving,
+  .floating-wa.is-magnet-moving,
+  .jt-magnet-target.is-magnet-moving {
+    transition: background-color 200ms ease, box-shadow 220ms ease, border-color 200ms ease, color 200ms ease;
+  }
+}
+
+/* ==========================================================================
+   GOOGLE MAPS AUTOMATIC EMBED CONTAINER (Contact Us)
+   ========================================================================== */
+.map-embed-shell {
+  min-width: 0;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: #FFFFFF;
+  box-shadow: var(--shadow-card);
+}
+
+.map-embed-frame-wrap {
+  position: relative;
+  width: 100%;
+  height: 310px;
+  background: #E2E8F0;
+}
+
+@media (min-width: 768px) {
+  .map-embed-frame-wrap {
+    height: 380px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .map-embed-frame-wrap {
+    height: 420px;
+  }
+}
+
+.map-embed-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* ==========================================================================
+   7-ANGLE VEHICLE DEALERSHIP GALLERY & THUMBNAILS
+   ========================================================================== */
+.vehicle-gallery {
+  display: grid;
+  gap: 12px;
+}
+
+.vehicle-stage-btn {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: #FFFFFF;
+  padding: 0;
+  cursor: zoom-in;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35);
+}
+
+.vehicle-stage-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vehicle-stage-btn:hover img {
+  transform: scale(1.03);
+}
+
+.vehicle-stage-caption {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: rgba(7, 28, 53, 0.9);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.vehicle-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .vehicle-thumbs {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+.vehicle-thumb-btn {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  background: #FFFFFF;
+  padding: 2px;
+  cursor: pointer;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.vehicle-thumb-btn.is-active {
+  border-color: var(--orange);
+  transform: translateY(-2px);
+}
+
+.vehicle-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Hero Showcase Badge Card on Desktop */
+.hero-desktop-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .hero-desktop-layout {
+    grid-template-columns: 1.25fr 0.75fr;
+  }
+}
+
+.hero-showcase-card {
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .hero-showcase-card {
+    display: flex;
+  }
+}
+
+.hero-badge-frame {
+  width: 320px;
+  max-width: 100%;
+  padding: 18px;
+  border-radius: 24px;
+  background: rgba(16, 54, 92, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+.hero-badge-frame img {
+  width: 240px;
+  height: 240px;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   PROGRESSIVE SCROLL-DELAY ANIMATIONS & KEYFRAMES (All Directions)
    ========================================================================== */
 @keyframes jt-fade-up {
   from {
@@ -1441,8 +1633,18 @@ button {
 .jt-reveal-ready [data-reveal] {
   opacity: 0;
   transform: translate3d(0, 24px, 0);
-  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jt-reveal-ready [data-reveal="left"] {
+  opacity: 0;
+  transform: translate3d(-26px, 0, 0);
+}
+
+.jt-reveal-ready [data-reveal="right"] {
+  opacity: 0;
+  transform: translate3d(26px, 0, 0);
 }
 
 .jt-reveal-ready [data-reveal="scale"] {
@@ -1459,6 +1661,8 @@ button {
   html { scroll-behavior: auto; }
   .jt-mouse-aura { display: none !important; }
   .jt-reveal-ready [data-reveal],
+  .jt-reveal-ready [data-reveal="left"],
+  .jt-reveal-ready [data-reveal="right"],
   .jt-reveal-ready [data-reveal="scale"] {
     opacity: 1 !important;
     transform: none !important;
@@ -1469,7 +1673,8 @@ button {
   .floating-wa {
     animation: none !important;
   }
-  .jt-card, .btn, .nav-link::after {
+  .jt-card, .btn, .nav-link::after, .floating-wa {
     transition: none !important;
+    transform: none !important;
   }
 }

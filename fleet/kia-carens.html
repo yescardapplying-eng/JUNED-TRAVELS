@@ -154,7 +154,24 @@
     <a href="tel:+918862080220" class="btn btn-call"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call Now</span></a>
   </div></div>
       </div>
-      <div class="banner-media banner-media--4x3"><img src="/assets/images/vehicles/kia-carens-cab-rental.svg" alt="Representative studio illustration of a white Kia Carens premium family MPV cab for JUNED TRAVELS"></div>
+      <div id="vehicle-gallery" class="vehicle-gallery" data-reveal="right">
+        <button id="vehicle-stage-btn" type="button" class="vehicle-stage-btn" data-model="Kia Carens" aria-label="Open Kia Carens gallery lightbox">
+          <img id="vehicle-stage-img" src="/assets/images/vehicles/kia-carens-01-front-three-quarter.svg" alt="Kia Carens — Front Three-Quarter">
+          <span id="vehicle-stage-caption" class="vehicle-stage-caption">Front Three-Quarter</span>
+        </button>
+        <div class="vehicle-thumbs"><button type="button" class="vehicle-thumb-btn is-active" data-src="/assets/images/vehicles/kia-carens-01-front-three-quarter.svg" data-label="Front Three-Quarter" data-alt="Kia Carens — Front Three-Quarter" aria-label="View Front Three-Quarter"><img src="/assets/images/vehicles/kia-carens-01-front-three-quarter.svg" alt="Kia Carens Front Three-Quarter"></button><button type="button" class="vehicle-thumb-btn" data-src="/assets/images/vehicles/kia-carens-02-rear-three-quarter.svg" data-label="Rear Three-Quarter" data-alt="Kia Carens — Rear Three-Quarter" aria-label="View Rear Three-Quarter"><img src="/assets/images/vehicles/kia-carens-02-rear-three-quarter.svg" alt="Kia Carens Rear Three-Quarter"></button><button type="button" class="vehicle-thumb-btn" data-src="/assets/images/vehicles/kia-carens-03-side-profile.svg" data-label="Full Side Profile" data-alt="Kia Carens — Full Side Profile" aria-label="View Full Side Profile"><img src="/assets/images/vehicles/kia-carens-03-side-profile.svg" alt="Kia Carens Full Side Profile"></button><button type="button" class="vehicle-thumb-btn" data-src="/assets/images/vehicles/kia-carens-04-front-grille.svg" data-label="Front Grille & Emblem" data-alt="Kia Carens — Front Grille & Emblem" aria-label="View Front Grille & Emblem"><img src="/assets/images/vehicles/kia-carens-04-front-grille.svg" alt="Kia Carens Front Grille & Emblem"></button><button type="button" class="vehicle-thumb-btn" data-src="/assets/images/vehicles/kia-carens-05-front-cabin.svg" data-label="Front Cabin & Dashboard" data-alt="Kia Carens — Front Cabin & Dashboard" aria-label="View Front Cabin & Dashboard"><img src="/assets/images/vehicles/kia-carens-05-front-cabin.svg" alt="Kia Carens Front Cabin & Dashboard"></button><button type="button" class="vehicle-thumb-btn" data-src="/assets/images/vehicles/kia-carens-06-rear-seating.svg" data-label="Rear Passenger Seating" data-alt="Kia Carens — Rear Passenger Seating" aria-label="View Rear Passenger Seating"><img src="/assets/images/vehicles/kia-carens-06-rear-seating.svg" alt="Kia Carens Rear Passenger Seating"></button><button type="button" class="vehicle-thumb-btn" data-src="/assets/images/vehicles/kia-carens-07-luggage-boot.svg" data-label="Luggage & Boot Space" data-alt="Kia Carens — Luggage & Boot Space" aria-label="View Luggage & Boot Space"><img src="/assets/images/vehicles/kia-carens-07-luggage-boot.svg" alt="Kia Carens Luggage & Boot Space"></button></div>
+      </div>
+      <div id="vehicle-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Kia Carens Lightbox">
+        <div class="lightbox-box">
+          <div class="lightbox-head"><strong id="veh-lb-title">Kia Carens</strong><button id="veh-lb-close" type="button" class="btn btn-call btn-sm">Close</button></div>
+          <div class="lightbox-stage">
+            <img id="veh-lb-img" src="/assets/images/vehicles/kia-carens-01-front-three-quarter.svg" alt="Kia Carens">
+            <button id="veh-lb-prev" type="button" class="lightbox-nav lightbox-prev" aria-label="Previous angle">&#8592;</button>
+            <button id="veh-lb-next" type="button" class="lightbox-nav lightbox-next" aria-label="Next angle">&#8594;</button>
+          </div>
+          <div style="padding:14px 18px;display:flex;justify-content:space-between;gap:12px;font-size:0.88rem;"><span id="veh-lb-caption">Front Three-Quarter</span><span id="veh-lb-count">1 / 7</span></div>
+        </div>
+      </div>
     </div></section>
     <section class="section section--white"><div class="container split-layout">
       <div style="display:grid;gap:24px;" data-reveal="up">
@@ -217,7 +234,7 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <div>
+        <div data-reveal="up" data-reveal-delay="0">
           <a href="/index.html" style="display:inline-block;margin-bottom:12px;">
             <img src="/assets/brand/juned-travels-logo.webp" alt="JUNED TRAVELS Logo" width="210" height="70" style="height:56px;width:auto;">
           </a>
@@ -227,7 +244,7 @@
           </p>
         </div>
 
-        <div>
+        <div data-reveal="up" data-reveal-delay="80">
           <h3 class="footer-heading">Quick Links</h3>
           <ul class="footer-links">
             <li><a href="/index.html">Home</a></li>
@@ -241,14 +258,14 @@
           </ul>
         </div>
 
-        <div>
+        <div data-reveal="up" data-reveal-delay="160">
           <h3 class="footer-heading">Our Services</h3>
           <ul class="footer-links">
             <li><a href="/services/local-cab-service.html">Local Cab Service</a></li><li><a href="/services/outstation-cab-service.html">Outstation Cab Service</a></li><li><a href="/services/airport-pickup-drop.html">Airport Pickup &amp; Drop</a></li><li><a href="/services/one-way-cab.html">One-Way Cab Service</a></li><li><a href="/services/round-trip-cab.html">Round-Trip Cab Service</a></li><li><a href="/services/hourly-car-rental.html">Hourly Car Rental</a></li><li><a href="/services/corporate-travel.html">Corporate Travel</a></li><li><a href="/services/family-group-travel.html">Family &amp; Group Travel</a></li>
           </ul>
         </div>
 
-        <div>
+        <div data-reveal="up" data-reveal-delay="240">
           <h3 class="footer-heading">Contact Info</h3>
           <ul class="footer-links">
             <li style="color:#FFFFFF;font-weight:700;">JUNED TRAVELS</li>

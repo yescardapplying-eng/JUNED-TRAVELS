@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Kia Carens - Luggage &amp; Boot Space">
+  <defs>
+    <linearGradient id="studio" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="72%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <radialGradient id="floorLight" cx="50%" cy="62%" r="46%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#CBD5E1" stop-opacity="0.15"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#studio)"/>
+  <ellipse cx="600" cy="560" rx="460" ry="180" fill="url(#floorLight)"/>
+  <rect x="64" y="64" width="1072" height="772" rx="28" fill="#FFFFFF" fill-opacity="0.72" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="64" y="64" width="1072" height="10" rx="5" fill="#071C35"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="middle">
+    <rect x="440" y="160" width="320" height="44" rx="22" fill="#071C35"/>
+    <text x="600" y="189" fill="#F56B16" font-size="20" font-weight="800" letter-spacing="2">PREMIUM FAMILY MPV</text>
+    <text x="600" y="340" fill="#071C35" font-size="58" font-weight="800">Kia Carens</text>
+    <line x1="420" y1="382" x2="780" y2="382" stroke="#F56B16" stroke-width="4" stroke-linecap="round"/>
+    <text x="600" y="455" fill="#10365C" font-size="34" font-weight="700">07 — Luggage &amp; Boot Space</text>
+    <text x="600" y="545" fill="#475569" font-size="24" font-weight="500">JUNED TRAVELS Verified Fleet Specification</text>
+    <text x="600" y="605" fill="#64748B" font-size="20">Original white-studio photograph pending Nano Banana / owner upload</text>
+    <rect x="430" y="675" width="340" height="52" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+    <text x="600" y="708" fill="#D94B08" font-size="20" font-weight="700">Call / WhatsApp: +91 88620 80220</text>
+  </g>
+</svg>

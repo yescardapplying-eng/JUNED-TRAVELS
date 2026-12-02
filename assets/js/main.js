@@ -2,7 +2,7 @@
   "use strict";
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isTouch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   /* 1. Fixed Header Scroll State & Dropdowns + Contained Mobile Drawer */
   const header = document.getElementById("site-header");
@@ -38,7 +38,6 @@
     });
   }
 
-  // Mobile accordions inside drawer
   document.querySelectorAll("[data-mobile-accordion]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       const targetId = btn.getAttribute("data-mobile-accordion");
@@ -50,7 +49,6 @@
     });
   });
 
-  // Desktop dropdown keyboard/click toggle + Escape & click-outside dismissal
   const dropdowns = Array.from(document.querySelectorAll(".nav-dropdown"));
   dropdowns.forEach(function (dd) {
     const trigger = dd.querySelector("button");
@@ -91,7 +89,7 @@
     }
   });
 
-  /* 2. Progressive Scroll-Delay Reveal System (Entire Website) */
+  /* 2. Whole-Website Scroll-Based Reveal System */
   const revealItems = Array.from(document.querySelectorAll("[data-reveal]"));
   if (!reducedMotion && "IntersectionObserver" in window && revealItems.length > 0) {
     document.documentElement.classList.add("jt-reveal-ready");
@@ -109,12 +107,12 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -28px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
     );
 
     revealItems.forEach(function (el) {
       const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.92) {
+      if (rect.top < window.innerHeight * 0.94) {
         el.classList.add("is-visible");
       } else {
         observer.observe(el);
@@ -126,49 +124,133 @@
     });
   }
 
-  /* 3. Whole-Website Interactive Mouse Aura & Card 3D Tilt */
-  if (!reducedMotion && !isTouch) {
+  /* 3. Desktop-Only Light Hero Parallax + Spring Magnetic Cursor & Card Tilt */
+  if (!reducedMotion && finePointer) {
+    // Subtle desktop hero parallax
+    const heroBgImg = document.querySelector(".hero-bg-desktop img");
+    if (heroBgImg) {
+      let heroTick = false;
+      window.addEventListener(
+        "scroll",
+        function () {
+          if (!heroTick) {
+            heroTick = true;
+            window.requestAnimationFrame(function () {
+              const offset = Math.min(window.scrollY * 0.14, 38);
+              heroBgImg.style.transform = "translate3d(0, " + offset.toFixed(1) + "px, 0) scale(1.03)";
+              heroTick = false;
+            });
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    // Cursor spotlight aura
     const aura = document.createElement("div");
     aura.className = "jt-mouse-aura";
     aura.setAttribute("aria-hidden", "true");
     document.body.appendChild(aura);
 
-    let rafId = null;
     let pointerX = -999;
     let pointerY = -999;
+    let auraRaf = null;
+
+    // Magnetic interactive targets (buttons max 8px, nav links max 4px, floating WA max 5px)
+    const magneticItems = [];
+    document.querySelectorAll(".btn").forEach(function (el) {
+      magneticItems.push({ el: el, maxMove: 7, proximity: 26, tx: 0, ty: 0, cx: 0, cy: 0 });
+    });
+    document.querySelectorAll(".desktop-nav .nav-link").forEach(function (el) {
+      magneticItems.push({ el: el, maxMove: 4, proximity: 20, tx: 0, ty: 0, cx: 0, cy: 0 });
+    });
+    document.querySelectorAll(".floating-wa").forEach(function (el) {
+      magneticItems.push({ el: el, maxMove: 5, proximity: 28, tx: 0, ty: 0, cx: 0, cy: 0 });
+    });
+
+    let magRaf = null;
+    function tickMagnet() {
+      let moving = false;
+      magneticItems.forEach(function (item) {
+        const dx = item.tx - item.cx;
+        const dy = item.ty - item.cy;
+        if (Math.abs(dx) > 0.08 || Math.abs(dy) > 0.08) {
+          item.cx += dx * 0.22;
+          item.cy += dy * 0.22;
+          item.el.classList.add("is-magnet-moving");
+          item.el.style.transform =
+            "translate3d(" + item.cx.toFixed(2) + "px, " + item.cy.toFixed(2) + "px, 0)";
+          moving = true;
+        } else if (item.tx === 0 && item.ty === 0 && (item.cx !== 0 || item.cy !== 0)) {
+          item.cx = 0;
+          item.cy = 0;
+          item.el.classList.remove("is-magnet-moving");
+          item.el.style.transform = "";
+        }
+      });
+      magRaf = moving ? window.requestAnimationFrame(tickMagnet) : null;
+    }
 
     document.addEventListener("mousemove", function (e) {
       pointerX = e.clientX;
       pointerY = e.clientY;
-      if (!aura.classList.contains("is-active")) {
-        aura.classList.add("is-active");
-      }
-      if (rafId === null) {
-        rafId = window.requestAnimationFrame(function () {
+      if (!aura.classList.contains("is-active")) aura.classList.add("is-active");
+      if (auraRaf === null) {
+        auraRaf = window.requestAnimationFrame(function () {
           aura.style.transform =
             "translate3d(" + (pointerX - 170) + "px, " + (pointerY - 170) + "px, 0)";
-          rafId = null;
+          auraRaf = null;
         });
+      }
+
+      let anyChanged = false;
+      magneticItems.forEach(function (item) {
+        const rect = item.el.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const pad = item.proximity;
+        const inZone =
+          pointerX >= rect.left - pad &&
+          pointerX <= rect.right + pad &&
+          pointerY >= rect.top - pad &&
+          pointerY <= rect.bottom + pad;
+        if (inZone) {
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const rx = Math.max(-1, Math.min(1, (pointerX - cx) / (rect.width / 2 + pad)));
+          const ry = Math.max(-1, Math.min(1, (pointerY - cy) / (rect.height / 2 + pad)));
+          item.tx = rx * item.maxMove;
+          item.ty = ry * item.maxMove;
+          anyChanged = true;
+        } else if (item.tx !== 0 || item.ty !== 0) {
+          item.tx = 0;
+          item.ty = 0;
+          anyChanged = true;
+        }
+      });
+      if (anyChanged && magRaf === null) {
+        magRaf = window.requestAnimationFrame(tickMagnet);
       }
     });
 
     document.addEventListener("mouseleave", function () {
       aura.classList.remove("is-active");
+      magneticItems.forEach(function (item) {
+        item.tx = 0;
+        item.ty = 0;
+      });
+      if (magRaf === null) magRaf = window.requestAnimationFrame(tickMagnet);
     });
 
+    // Card subtle radial glow + 3D tilt
     document.querySelectorAll(".jt-card").forEach(function (card) {
       card.addEventListener("mousemove", function (e) {
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
-        const px = (x / rect.width) * 100;
-        const py = (y / rect.height) * 100;
-        const rx = ((0.5 - y / rect.height) * 5).toFixed(2) + "deg";
-        const ry = ((x / rect.width - 0.5) * 5).toFixed(2) + "deg";
-        card.style.setProperty("--mx", px.toFixed(1) + "%");
-        card.style.setProperty("--my", py.toFixed(1) + "%");
-        card.style.setProperty("--rx", rx);
-        card.style.setProperty("--ry", ry);
+        card.style.setProperty("--mx", ((x / rect.width) * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", ((y / rect.height) * 100).toFixed(1) + "%");
+        card.style.setProperty("--rx", ((0.5 - y / rect.height) * 4.5).toFixed(2) + "deg");
+        card.style.setProperty("--ry", ((x / rect.width - 0.5) * 4.5).toFixed(2) + "deg");
       });
       card.addEventListener("mouseleave", function () {
         card.style.setProperty("--rx", "0deg");
@@ -224,7 +306,94 @@
     });
   });
 
-  /* 5. Gallery Filter & Accessible Lightbox */
+  /* 5. Multi-Angle Vehicle Gallery & Lightbox (/fleet/*.html) */
+  const vehGallery = document.getElementById("vehicle-gallery");
+  if (vehGallery) {
+    const stageBtn = document.getElementById("vehicle-stage-btn");
+    const stageImg = document.getElementById("vehicle-stage-img");
+    const stageCap = document.getElementById("vehicle-stage-caption");
+    const thumbs = Array.from(vehGallery.querySelectorAll(".vehicle-thumb-btn"));
+    const lightbox = document.getElementById("vehicle-lightbox");
+    const lbImg = document.getElementById("veh-lb-img");
+    const lbTitle = document.getElementById("veh-lb-title");
+    const lbCaption = document.getElementById("veh-lb-caption");
+    const lbCount = document.getElementById("veh-lb-count");
+    const lbClose = document.getElementById("veh-lb-close");
+    const lbPrev = document.getElementById("veh-lb-prev");
+    const lbNext = document.getElementById("veh-lb-next");
+
+    let activeIdx = 0;
+    let touchX = null;
+
+    function selectAngle(idx) {
+      if (thumbs.length === 0) return;
+      activeIdx = (idx + thumbs.length) % thumbs.length;
+      const t = thumbs[activeIdx];
+      thumbs.forEach(function (btn, i) {
+        btn.classList.toggle("is-active", i === activeIdx);
+      });
+      const src = t.getAttribute("data-src") || "";
+      const label = t.getAttribute("data-label") || "";
+      const alt = t.getAttribute("data-alt") || "";
+      if (stageImg) {
+        stageImg.src = src;
+        stageImg.alt = alt;
+      }
+      if (stageCap) stageCap.textContent = label;
+      if (lbImg) {
+        lbImg.src = src;
+        lbImg.alt = alt;
+      }
+      if (lbCaption) lbCaption.textContent = label;
+      if (lbCount) lbCount.textContent = activeIdx + 1 + " / " + thumbs.length;
+    }
+
+    thumbs.forEach(function (btn, i) {
+      btn.addEventListener("click", function () {
+        selectAngle(i);
+      });
+    });
+
+    if (stageBtn && lightbox) {
+      stageBtn.addEventListener("click", function () {
+        selectAngle(activeIdx);
+        lightbox.classList.add("is-open");
+        if (lbTitle) lbTitle.textContent = stageBtn.getAttribute("data-model") || "Vehicle Gallery";
+        if (lbClose) lbClose.focus();
+      });
+    }
+
+    function closeVehLb() {
+      if (lightbox) lightbox.classList.remove("is-open");
+      if (stageBtn) stageBtn.focus();
+    }
+
+    if (lbClose) lbClose.addEventListener("click", closeVehLb);
+    if (lbPrev) lbPrev.addEventListener("click", function () { selectAngle(activeIdx - 1); });
+    if (lbNext) lbNext.addEventListener("click", function () { selectAngle(activeIdx + 1); });
+
+    if (lightbox) {
+      lightbox.addEventListener("touchstart", function (e) {
+        touchX = e.touches[0] ? e.touches[0].clientX : null;
+      }, { passive: true });
+      lightbox.addEventListener("touchend", function (e) {
+        if (touchX === null || !e.changedTouches[0]) return;
+        const diff = touchX - e.changedTouches[0].clientX;
+        if (diff > 40) selectAngle(activeIdx + 1);
+        else if (diff < -40) selectAngle(activeIdx - 1);
+        touchX = null;
+      }, { passive: true });
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (!lightbox || !lightbox.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeVehLb();
+      else if (e.key === "ArrowLeft") selectAngle(activeIdx - 1);
+      else if (e.key === "ArrowRight") selectAngle(activeIdx + 1);
+    });
+  }
+
+  /* 6. Gallery Page Filter & Accessible Lightbox */
   const galleryRoot = document.getElementById("gallery-root");
   if (galleryRoot) {
     const tabs = Array.from(galleryRoot.querySelectorAll("[data-gallery-filter]"));
@@ -306,7 +475,7 @@
     });
   }
 
-  /* 6. Area Directory Search & Zone Filter (/locations) */
+  /* 7. Area Directory Search & Zone Filter (/locations) */
   const areaSearch = document.getElementById("area-search-input");
   const areaZoneBtns = Array.from(document.querySelectorAll("[data-area-zone]"));
   const areaCards = Array.from(document.querySelectorAll("[data-area-card]"));
@@ -338,29 +507,13 @@
     });
   }
 
-  /* 7. Lazy Map Load on /contact */
-  const loadMapBtn = document.getElementById("load-interactive-map");
-  const mapPreviewBox = document.getElementById("map-preview-box");
-  const mapFrameBox = document.getElementById("map-frame-box");
-  const mapIframe = document.getElementById("map-iframe");
-  if (loadMapBtn && mapPreviewBox && mapFrameBox && mapIframe) {
-    loadMapBtn.addEventListener("click", function () {
-      const src = mapIframe.getAttribute("data-src");
-      if (src) mapIframe.setAttribute("src", src);
-      mapPreviewBox.style.display = "none";
-      mapFrameBox.style.display = "block";
-    });
-  }
-
   /* 8. Optional Google Reviews Fetch (graceful hide when pending) */
   const reviewsContainer = document.getElementById("google-reviews-mount");
   if (reviewsContainer) {
     fetch("/api/reviews.php")
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
-        if (!data || !Array.isArray(data.reviews) || data.reviews.length === 0) {
-          return;
-        }
+        if (!data || !Array.isArray(data.reviews) || data.reviews.length === 0) return;
         reviewsContainer.hidden = false;
         const grid = reviewsContainer.querySelector("[data-reviews-grid]");
         if (!grid) return;
@@ -385,8 +538,6 @@
           grid.appendChild(card);
         });
       })
-      .catch(function () {
-        // Silent fallback on static hosting without PHP
-      });
+      .catch(function () {});
   }
 })();

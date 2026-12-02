@@ -1,31 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Maharashtra Outstation Expressway Banner">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Expressway Highway Routes">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#071C35"/>
-      <stop offset="55%" stop-color="#071C35"/>
-      <stop offset="100%" stop-color="#0A2542"/>
+      <stop offset="60%" stop-color="#10365C"/>
+      <stop offset="100%" stop-color="#071C35"/>
     </linearGradient>
-    <radialGradient id="sun" cx="76%" cy="32%" r="40%">
-      <stop offset="0%" stop-color="#F56B16" stop-opacity="0.45"/>
-      <stop offset="65%" stop-color="#F56B16" stop-opacity="0.1"/>
+    <radialGradient id="spot" cx="76%" cy="38%" r="48%">
+      <stop offset="0%" stop-color="#F56B16" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#F56B16" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="#071C35" stop-opacity="0"/>
     </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
   </defs>
-  <rect width="1600" height="900" fill="url(#bg)"/>
-  <rect width="1600" height="900" fill="url(#sun)"/>
-  <!-- Sahyadri / Maharashtra Hills & Expressway -->
-         <path d="M0 558 L352 378 L720 468 L1152 306 L1600 432 L1600 612 L0 612 Z" fill="#0D2948"/>
-  <!-- Sweeping Highway -->
-  <path d="M0 612 L1600 576 L1600 900 L0 900 Z" fill="#08172B"/>
-  <path d="M0 675 Q800 639 1600 612" fill="none" stroke="#F56B16" stroke-width="5" opacity="0.8"/>
-  <path d="M0 774 Q800 738 1600 711" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="28 24" opacity="0.48"/>
-  <!-- Stylized Cab Silhouette on Highway -->
-  <g transform="translate(704, 486.00000000000006) scale(0.8648648648648649)">
-    <ellipse cx="420" cy="272" rx="280" ry="18" fill="#020813" opacity="0.72"/>
-    <path d="M120 220 L132 145 Q148 82 205 56 L475 42 Q555 44 608 86 L684 146 L762 170 Q784 186 782 224 L772 246 Z" fill="#FFFFFF" stroke="#071C35" stroke-width="5"/>
-    <path d="M178 80 L462 64 L588 94 L654 144 L162 144 Z" fill="#10365C"/>
-    <path d="M674 152 L748 164 L734 180 L666 166 Z" fill="#F56B16"/>
-    <circle cx="228" cy="246" r="48" fill="#0F172A"/><circle cx="228" cy="246" r="29" fill="#CBD5E1"/>
-    <circle cx="668" cy="246" r="48" fill="#0F172A"/><circle cx="668" cy="246" r="29" fill="#CBD5E1"/>
+  <rect width="1600" height="900" fill="url(#g)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect width="1600" height="900" fill="url(#spot)"/>
+  <line x1="0" y1="756" x2="1600" y2="756" stroke="#F56B16" stroke-width="2" stroke-opacity="0.4"/>
+  
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <rect x="112" y="126" width="1376" height="558" rx="18" fill="#071C35" fill-opacity="0.52" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
+    <text x="192" y="279" fill="#F56B16" font-size="38" font-weight="700" letter-spacing="3">ROUTE GUIDE</text>
+    <text x="192" y="432" fill="#FFFFFF" font-size="74" font-weight="800">Expressway Highway Routes</text>
+    <text x="192" y="540" fill="#C5CBD3" font-size="41" font-weight="500">Pune • Nashik • Surat • Ahmedabad</text>
+    <text x="192" y="630" fill="#94A3B8" font-size="29">Real photorealistic photography pending Nano Banana quota reset</text>
   </g>
 </svg>
