@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Representative illustration of Toyota Innova Crysta">
+  <rect width="1200" height="900" fill="#FFFFFF"/>
+  <rect x="0" y="740" width="1200" height="160" fill="#F8FAFC"/>
+  <line x1="120" y1="740" x2="1080" y2="740" stroke="#E2E8F0" stroke-width="2"/>
+  <path d="M110 780 Q600 745 1090 780" fill="none" stroke="#F56B16" stroke-width="3" opacity="0.28"/>
+  
+      <!-- Flagship Touring MPV (Toyota Innova Crysta inspired silhouette) -->
+      <ellipse cx="600" cy="654" rx="415" ry="26" fill="#E2E8F0"/>
+      <ellipse cx="600" cy="650" rx="370" ry="15" fill="#94A3B8" opacity="0.45"/>
+      <path d="M205 568 L220 416 Q234 316 306 278 L636 268 Q728 272 790 326 L878 416 L964 444 Q988 464 985 524 L972 568 Z" fill="#FFFFFF" stroke="#071C35" stroke-width="5.5" stroke-linejoin="round"/>
+      <!-- Signature upswept 3rd window & chrome accent -->
+      <path d="M276 322 L408 300 L408 404 L256 406 Z" fill="#10365C" opacity="0.92"/>
+      <path d="M426 298 L602 290 L602 404 L426 404 Z" fill="#10365C" opacity="0.92"/>
+      <path d="M620 290 L768 326 L846 404 L620 404 Z" fill="#10365C" opacity="0.92"/>
+      <!-- Bold hexagonal front grille -->
+      <path d="M888 456 L974 468 L964 542 L888 542 Z" fill="#071C35"/>
+      <line x1="894" y1="480" x2="970" y2="486" stroke="#C5CBD3" stroke-width="4"/>
+      <line x1="894" y1="502" x2="968" y2="506" stroke="#C5CBD3" stroke-width="4"/>
+      <path d="M852 430 L948 446 L928 466 L844 448 Z" fill="#F56B16"/>
+      <line x1="265" y1="506" x2="878" y2="506" stroke="#CBD5E1" stroke-width="3.5"/>
+      <!-- Wheels -->
+      <g transform="translate(345,574)">
+        <circle r="76" fill="#0F172A"/><circle r="50" fill="#CBD5E1"/><circle r="24" fill="#071C35"/><circle r="8" fill="#F56B16"/>
+      </g>
+      <g transform="translate(848,574)">
+        <circle r="76" fill="#0F172A"/><circle r="50" fill="#CBD5E1"/><circle r="24" fill="#071C35"/><circle r="8" fill="#F56B16"/>
+      </g>
+    
+</svg>

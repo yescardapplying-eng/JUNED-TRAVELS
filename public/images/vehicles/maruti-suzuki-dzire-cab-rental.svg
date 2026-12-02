@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Representative illustration of Maruti Suzuki Dzire">
+  <rect width="1200" height="900" fill="#FFFFFF"/>
+  <rect x="0" y="740" width="1200" height="160" fill="#F8FAFC"/>
+  <line x1="120" y1="740" x2="1080" y2="740" stroke="#E2E8F0" stroke-width="2"/>
+  <path d="M110 780 Q600 745 1090 780" fill="none" stroke="#F56B16" stroke-width="3" opacity="0.28"/>
+  
+      <!-- Compact Sedan (Dzire inspired clean silhouette) -->
+      <ellipse cx="600" cy="645" rx="385" ry="24" fill="#E2E8F0"/>
+      <ellipse cx="600" cy="642" rx="345" ry="14" fill="#94A3B8" opacity="0.45"/>
+      <path d="M235 555 L245 470 Q260 440 315 428 L415 330 Q475 292 615 292 Q710 294 765 342 L845 424 L942 452 Q968 468 965 515 L955 562 Z" fill="#F8FAFC" stroke="#071C35" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Windows -->
+      <path d="M425 348 Q480 315 588 315 L588 416 L360 416 Z" fill="#10365C" opacity="0.9"/>
+      <path d="M608 315 Q695 318 745 352 L816 416 L608 416 Z" fill="#10365C" opacity="0.9"/>
+      <!-- Grille & Headlight -->
+      <path d="M875 462 L955 470 L950 518 L875 518 Z" fill="#071C35"/>
+      <path d="M845 436 L928 450 L912 468 L835 454 Z" fill="#F56B16" opacity="0.9"/>
+      <line x1="315" y1="502" x2="860" y2="502" stroke="#CBD5E1" stroke-width="3"/>
+      <line x1="598" y1="315" x2="598" y2="555" stroke="#94A3B8" stroke-width="3"/>
+      <!-- Wheels -->
+      <g transform="translate(360,568)">
+        <circle r="66" fill="#0F172A"/><circle r="43" fill="#CBD5E1"/><circle r="20" fill="#071C35"/><circle r="7" fill="#F56B16"/>
+      </g>
+      <g transform="translate(835,568)">
+        <circle r="66" fill="#0F172A"/><circle r="43" fill="#CBD5E1"/><circle r="20" fill="#071C35"/><circle r="7" fill="#F56B16"/>
+      </g>
+    
+</svg>

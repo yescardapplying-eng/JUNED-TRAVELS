@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Representative illustration of Maruti Suzuki Wagon R">
+  <rect width="1200" height="900" fill="#FFFFFF"/>
+  <rect x="0" y="740" width="1200" height="160" fill="#F8FAFC"/>
+  <line x1="120" y1="740" x2="1080" y2="740" stroke="#E2E8F0" stroke-width="2"/>
+  <path d="M110 780 Q600 745 1090 780" fill="none" stroke="#F56B16" stroke-width="3" opacity="0.28"/>
+  
+      <!-- Tall-boy hatchback (Wagon R inspired clean silhouette) -->
+      <ellipse cx="600" cy="645" rx="345" ry="26" fill="#E2E8F0"/>
+      <ellipse cx="600" cy="642" rx="310" ry="15" fill="#94A3B8" opacity="0.45"/>
+      <path d="M275 565 L285 450 Q295 365 365 320 L585 280 Q690 278 755 315 L830 415 L915 445 Q935 460 935 510 L928 565 Z" fill="#F8FAFC" stroke="#071C35" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Windows -->
+      <path d="M360 355 L560 315 L560 422 L322 428 Z" fill="#10365C" opacity="0.9"/>
+      <path d="M582 313 L735 335 L800 418 L582 422 Z" fill="#10365C" opacity="0.9"/>
+      <!-- Grille & Headlight -->
+      <path d="M845 455 L922 465 L922 505 L845 505 Z" fill="#071C35"/>
+      <path d="M830 432 L895 444 L880 464 L824 452 Z" fill="#F56B16" opacity="0.88"/>
+      <!-- Accent trim & door line -->
+      <line x1="340" y1="510" x2="825" y2="510" stroke="#CBD5E1" stroke-width="3"/>
+      <line x1="572" y1="315" x2="572" y2="560" stroke="#94A3B8" stroke-width="3"/>
+      <!-- Wheels -->
+      <g transform="translate(385,575)">
+        <circle r="68" fill="#0F172A"/><circle r="44" fill="#CBD5E1"/><circle r="22" fill="#071C35"/><circle r="8" fill="#F56B16"/>
+      </g>
+      <g transform="translate(805,575)">
+        <circle r="68" fill="#0F172A"/><circle r="44" fill="#CBD5E1"/><circle r="22" fill="#071C35"/><circle r="8" fill="#F56B16"/>
+      </g>
+    
+</svg>

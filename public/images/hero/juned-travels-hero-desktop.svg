@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 640" width="1920" height="640" role="img" aria-label="JUNED TRAVELS highway convoy visual">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#071C35"/>
+      <stop offset="55%" stop-color="#0C2A4D"/>
+      <stop offset="100%" stop-color="#10365C"/>
+    </linearGradient>
+    <radialGradient id="horizonGlow" cx="78%" cy="46%" r="36%">
+      <stop offset="0%" stop-color="#F56B16" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#F56B16" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#071C35" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="asphalt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D223C"/>
+      <stop offset="100%" stop-color="#051324"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="640" fill="url(#sky)"/>
+  <rect width="1920" height="640" fill="url(#horizonGlow)"/>
+  <!-- Sahyadri ridge silhouette on right -->
+  <path d="M680 395 L880 305 L1035 348 L1240 250 L1460 315 L1675 235 L1920 310 L1920 420 L680 420 Z" fill="#091E36" opacity="0.88"/>
+  <path d="M840 405 L1080 330 L1295 365 L1510 295 L1735 335 L1920 285 L1920 430 L840 430 Z" fill="#0D2B4C" opacity="0.72"/>
+  <!-- Expressway sweeping curve -->
+  <path d="M460 640 Q1050 430 1920 400 L1920 640 Z" fill="url(#asphalt)"/>
+  <path d="M660 640 Q1160 468 1920 442" fill="none" stroke="#F56B16" stroke-width="5" opacity="0.75"/>
+  <path d="M840 640 Q1290 492 1920 472" fill="none" stroke="#F5F5F5" stroke-width="3" stroke-dasharray="28 24" opacity="0.55"/>
+  <!-- Fleet Convoy on Right Half -->
+  <!-- Dzire Sedan (rear left of convoy) -->
+  <g transform="translate(960, 355) scale(0.42)">
+    <ellipse cx="420" cy="285" rx="280" ry="18" fill="#020813" opacity="0.65"/>
+    <path d="M120 220 L132 165 Q150 138 205 130 L295 62 Q355 36 475 36 Q550 38 600 76 L675 130 L748 152 Q768 164 766 202 L756 226 Z" fill="#F1F5F9" stroke="#071C35" stroke-width="5"/>
+    <path d="M300 78 L465 56 L582 88 L645 128 L250 128 Z" fill="#10365C"/>
+    <path d="M685 154 L750 162 L746 196 L685 196 Z" fill="#071C35"/>
+    <path d="M665 136 L732 146 L720 160 L658 148 Z" fill="#F56B16"/>
+    <circle cx="235" cy="228" r="46" fill="#0F172A"/><circle cx="235" cy="228" r="28" fill="#CBD5E1"/>
+    <circle cx="645" cy="228" r="46" fill="#0F172A"/><circle cx="645" cy="228" r="28" fill="#CBD5E1"/>
+  </g>
+  <!-- Ertiga MPV (center right) -->
+  <g transform="translate(1200, 345) scale(0.5)">
+    <ellipse cx="430" cy="295" rx="310" ry="20" fill="#020813" opacity="0.72"/>
+    <path d="M115 232 L126 138 Q138 74 190 48 L475 34 Q555 36 608 78 L684 142 L762 166 Q784 182 782 224 L772 246 Z" fill="#F8FAFC" stroke="#071C35" stroke-width="5"/>
+    <path d="M178 72 L462 56 L588 86 L654 140 L162 140 Z" fill="#10365C"/>
+    <path d="M698 172 L768 180 L762 220 L698 220 Z" fill="#071C35"/>
+    <path d="M674 150 L748 162 L734 176 L666 164 Z" fill="#F56B16"/>
+    <circle cx="228" cy="246" r="52" fill="#0F172A"/><circle cx="228" cy="246" r="32" fill="#CBD5E1"/>
+    <circle cx="668" cy="246" r="52" fill="#0F172A"/><circle cx="668" cy="246" r="32" fill="#CBD5E1"/>
+  </g>
+  <!-- Toyota Innova Crysta (foreground flagship right) -->
+  <g transform="translate(1375, 355) scale(0.62)">
+    <ellipse cx="445" cy="306" rx="345" ry="24" fill="#020813" opacity="0.8"/>
+    <path d="M105 246 L120 132 Q134 62 198 32 L505 22 Q592 26 650 74 L730 146 L808 172 Q832 190 828 240 L816 262 Z" fill="#FFFFFF" stroke="#071C35" stroke-width="5.5"/>
+    <path d="M174 62 L494 46 L628 82 L700 144 L154 144 Z" fill="#10365C"/>
+    <path d="M736 178 L814 188 L804 246 L736 246 Z" fill="#071C35"/>
+    <line x1="744" y1="202" x2="810" y2="206" stroke="#C5CBD3" stroke-width="4"/>
+    <path d="M708 156 L792 170 L776 186 L700 172 Z" fill="#F56B16"/>
+    <circle cx="232" cy="264" r="58" fill="#0F172A"/><circle cx="232" cy="264" r="36" fill="#CBD5E1"/><circle cx="232" cy="264" r="14" fill="#071C35"/>
+    <circle cx="696" cy="264" r="58" fill="#0F172A"/><circle cx="696" cy="264" r="36" fill="#CBD5E1"/><circle cx="696" cy="264" r="14" fill="#071C35"/>
+  </g>
+  <!-- Subtle left vignette ensuring maximum headline contrast -->
+  <rect x="0" y="0" width="960" height="640" fill="url(#sky)" opacity="0.55"/>
+</svg>

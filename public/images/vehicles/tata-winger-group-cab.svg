@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Representative illustration of Tata Winger">
+  <rect width="1200" height="900" fill="#FFFFFF"/>
+  <rect x="0" y="740" width="1200" height="160" fill="#F8FAFC"/>
+  <line x1="120" y1="740" x2="1080" y2="740" stroke="#E2E8F0" stroke-width="2"/>
+  <path d="M110 780 Q600 745 1090 780" fill="none" stroke="#F56B16" stroke-width="3" opacity="0.28"/>
+  
+      <!-- High-Roof Group Tourer Van (Tata Winger inspired silhouette) -->
+      <ellipse cx="600" cy="656" rx="420" ry="26" fill="#E2E8F0"/>
+      <ellipse cx="600" cy="652" rx="380" ry="15" fill="#94A3B8" opacity="0.45"/>
+      <path d="M210 570 L216 280 Q222 228 282 224 L742 224 Q798 228 842 292 L898 398 L968 432 Q988 450 986 522 L976 570 Z" fill="#F8FAFC" stroke="#071C35" stroke-width="5.5" stroke-linejoin="round"/>
+      <!-- Multi-bay passenger windows -->
+      <rect x="255" y="264" width="145" height="118" rx="10" fill="#10365C" opacity="0.9"/>
+      <rect x="416" y="264" width="145" height="118" rx="10" fill="#10365C" opacity="0.9"/>
+      <rect x="577" y="264" width="135" height="118" rx="10" fill="#10365C" opacity="0.9"/>
+      <path d="M728 264 L816 296 L872 390 L728 390 Z" fill="#10365C" opacity="0.92"/>
+      <!-- Grille & Headlight -->
+      <path d="M902 458 L976 468 L972 528 L902 528 Z" fill="#071C35"/>
+      <path d="M880 434 L956 446 L944 466 L876 452 Z" fill="#F56B16"/>
+      <line x1="240" y1="496" x2="890" y2="496" stroke="#CBD5E1" stroke-width="3.5"/>
+      <!-- Wheels -->
+      <g transform="translate(345,576)">
+        <circle r="72" fill="#0F172A"/><circle r="46" fill="#CBD5E1"/><circle r="22" fill="#071C35"/><circle r="8" fill="#F56B16"/>
+      </g>
+      <g transform="translate(848,576)">
+        <circle r="72" fill="#0F172A"/><circle r="46" fill="#CBD5E1"/><circle r="22" fill="#071C35"/><circle r="8" fill="#F56B16"/>
+      </g>
+    
+</svg>
