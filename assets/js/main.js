@@ -22,9 +22,11 @@
     if (!mobileToggle || !mobileDrawer || !mobileOverlay) return;
     mobileToggle.setAttribute("aria-expanded", open ? "true" : "false");
     mobileDrawer.setAttribute("aria-hidden", open ? "false" : "true");
+    mobileDrawer.inert = !open;
     mobileDrawer.classList.toggle("is-open", open);
     mobileOverlay.classList.toggle("is-open", open);
   }
+  if (mobileDrawer) mobileDrawer.inert = true;
 
   if (mobileToggle) {
     mobileToggle.addEventListener("click", function () {
@@ -89,7 +91,7 @@
     }
   });
 
-  /* 2. Whole-Website Scroll-Based Reveal System */
+  /* 2. Whole-Website Scroll-Based Reveal System & Genuine Counters */
   const revealItems = Array.from(document.querySelectorAll("[data-reveal]"));
   if (!reducedMotion && "IntersectionObserver" in window && revealItems.length > 0) {
     document.documentElement.classList.add("jt-reveal-ready");
@@ -107,13 +109,17 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
     );
 
     revealItems.forEach(function (el) {
       const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.94) {
-        el.classList.add("is-visible");
+      if (rect.top < window.innerHeight * 0.92) {
+        const delay = el.getAttribute("data-reveal-delay");
+        if (delay) el.style.transitionDelay = delay + "ms";
+        window.requestAnimationFrame(function () {
+          el.classList.add("is-visible");
+        });
       } else {
         observer.observe(el);
       }
@@ -124,19 +130,51 @@
     });
   }
 
+  /* 2b. Animated Counter for Genuine Verified Metrics ([data-counter]) */
+  const counters = Array.from(document.querySelectorAll("[data-counter]"));
+  if (!reducedMotion && "IntersectionObserver" in window && counters.length > 0) {
+    const cObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          cObserver.unobserve(el);
+          const target = parseInt(el.getAttribute("data-counter") || "0", 10);
+          const suffix = el.getAttribute("data-counter-suffix") || "";
+          if (!target || target <= 0) return;
+          const start = performance.now();
+          const dur = 850;
+          function step(now) {
+            const p = Math.min(1, (now - start) / dur);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(eased * target) + suffix;
+            if (p < 1) window.requestAnimationFrame(step);
+          }
+          window.requestAnimationFrame(step);
+        });
+      },
+      { threshold: 0.25 }
+    );
+    counters.forEach(function (c) { cObserver.observe(c); });
+  }
+
   /* 3. Desktop-Only Light Hero Parallax + Spring Magnetic Cursor & Card Tilt */
   if (!reducedMotion && finePointer) {
-    // Subtle desktop hero parallax
-    const heroBgImg = document.querySelector(".hero-bg-desktop img");
+    // Subtle desktop hero parallax (landscape wide screen only)
+    const heroBgImg = document.querySelector(".hero-media-bg img");
     if (heroBgImg) {
       let heroTick = false;
       window.addEventListener(
         "scroll",
         function () {
+          if (window.innerWidth < 1024) {
+            heroBgImg.style.transform = "";
+            return;
+          }
           if (!heroTick) {
             heroTick = true;
             window.requestAnimationFrame(function () {
-              const offset = Math.min(window.scrollY * 0.14, 38);
+              const offset = Math.min(window.scrollY * 0.12, 34);
               heroBgImg.style.transform = "translate3d(0, " + offset.toFixed(1) + "px, 0) scale(1.03)";
               heroTick = false;
             });
@@ -466,6 +504,20 @@
     if (lbClose) lbClose.addEventListener("click", closeLightbox);
     if (lbPrev) lbPrev.addEventListener("click", function () { updateLightbox(lbIndex - 1); });
     if (lbNext) lbNext.addEventListener("click", function () { updateLightbox(lbIndex + 1); });
+
+    if (lightbox) {
+      let galTouchX = null;
+      lightbox.addEventListener("touchstart", function (e) {
+        galTouchX = e.touches[0] ? e.touches[0].clientX : null;
+      }, { passive: true });
+      lightbox.addEventListener("touchend", function (e) {
+        if (galTouchX === null || !e.changedTouches[0]) return;
+        const diff = galTouchX - e.changedTouches[0].clientX;
+        if (diff > 40) updateLightbox(lbIndex + 1);
+        else if (diff < -40) updateLightbox(lbIndex - 1);
+        galTouchX = null;
+      }, { passive: true });
+    }
 
     document.addEventListener("keydown", function (e) {
       if (!lightbox || !lightbox.classList.contains("is-open")) return;
